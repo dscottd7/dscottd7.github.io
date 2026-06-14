@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warrior Cats: The Prophecy Trail</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Title -->
+  <div id="screen-title" class="screen active">
+    <div class="title-art">
+      <svg width="220" height="160" viewBox="0 0 220 160">
+        <!-- Moon -->
+        <circle cx="110" cy="45" r="35" fill="#f5e6c8" />
+        <circle cx="125" cy="33" r="28" fill="#2d3a2e" />
+        <!-- Stars -->
+        <circle cx="40" cy="20" r="2.5" fill="#f5e6c8" />
+        <circle cx="70" cy="10" r="1.8" fill="#f5e6c8" />
+        <circle cx="160" cy="15" r="2.2" fill="#f5e6c8" />
+        <circle cx="185" cy="30" r="1.5" fill="#f5e6c8" />
+        <circle cx="30" cy="55" r="1.8" fill="#f5e6c8" />
+        <circle cx="190" cy="55" r="2" fill="#f5e6c8" />
+        <!-- Cat silhouette sitting -->
+        <ellipse cx="110" cy="138" rx="28" ry="18" fill="#1a2a1a" />
+        <ellipse cx="110" cy="120" rx="20" ry="22" fill="#1a2a1a" />
+        <!-- ears -->
+        <polygon points="95,102 89,85 103,98" fill="#1a2a1a" />
+        <polygon points="125,102 131,85 117,98" fill="#1a2a1a" />
+        <!-- tail -->
+        <path d="M138,140 Q165,120 158,100 Q152,85 145,95" stroke="#1a2a1a" stroke-width="7" fill="none" stroke-linecap="round" />
+        <!-- eyes -->
+        <ellipse cx="103" cy="118" rx="4" ry="5" fill="#7ec8a0" />
+        <ellipse cx="117" cy="118" rx="4" ry="5" fill="#7ec8a0" />
+        <ellipse cx="103" cy="118" rx="1.5" ry="4" fill="#1a2a1a" />
+        <ellipse cx="117" cy="118" rx="1.5" ry="4" fill="#1a2a1a" />
+      </svg>
+    </div>
+    <a class="back-link" href="../index.html">← Games 4 Ewes</a>
+    <h1 class="game-title">Warrior Cats</h1>
+    <h2 class="game-subtitle">The Prophecy Trail</h2>
+    <div class="prophecy-box">
+      <p class="prophecy-text">"When shadow falls across the silver paw,<br>four must walk where none have walked before.<br>Only the code unbroken shall light the way home."</p>
+    </div>
+    <button class="btn-main" onclick="showScreen('screen-create')">Begin Journey</button>
+  </div>
+
+  <!-- SCREEN 2: Cat Creator -->
+  <div id="screen-create" class="screen">
+    <h2 class="section-title">Who are you?</h2>
+
+    <div class="creator-form">
+
+      <div class="form-group">
+        <label for="cat-name">Your Warrior Name</label>
+        <input type="text" id="cat-name" placeholder="e.g. Fireheart, Bluestar, Leafpaw..." maxlength="24" />
+      </div>
+
+      <div class="form-group">
+        <label>Fur Color & Pattern</label>
+        <div class="fur-options">
+          <div class="fur-option" data-fur="ginger" onclick="selectFur(this)">
+            <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="18" ry="14" fill="#d4622a"/><ellipse cx="30" cy="26" rx="13" ry="15" fill="#d4622a"/><polygon points="20,14 16,4 24,12" fill="#d4622a"/><polygon points="40,14 44,4 36,12" fill="#d4622a"/><ellipse cx="24" cy="24" rx="3" ry="4" fill="#2a1a0a"/><ellipse cx="36" cy="24" rx="3" ry="4" fill="#2a1a0a"/></svg>
+            <span>Ginger</span>
+          </div>
+          <div class="fur-option" data-fur="gray" onclick="selectFur(this)">
+            <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="18" ry="14" fill="#7a8a8a"/><ellipse cx="30" cy="26" rx="13" ry="15" fill="#7a8a8a"/><polygon points="20,14 16,4 24,12" fill="#7a8a8a"/><polygon points="40,14 44,4 36,12" fill="#7a8a8a"/><ellipse cx="24" cy="24" rx="3" ry="4" fill="#2a1a0a"/><ellipse cx="36" cy="24" rx="3" ry="4" fill="#2a1a0a"/></svg>
+            <span>Gray</span>
+          </div>
+          <div class="fur-option" data-fur="black" onclick="selectFur(this)">
+            <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="18" ry="14" fill="#1a1a2a"/><ellipse cx="30" cy="26" rx="13" ry="15" fill="#1a1a2a"/><polygon points="20,14 16,4 24,12" fill="#1a1a2a"/><polygon points="40,14 44,4 36,12" fill="#1a1a2a"/><ellipse cx="24" cy="24" rx="3" ry="4" fill="#4a8a6a"/><ellipse cx="36" cy="24" rx="3" ry="4" fill="#4a8a6a"/></svg>
+            <span>Black</span>
+          </div>
+          <div class="fur-option" data-fur="tabby" onclick="selectFur(this)">
+            <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="18" ry="14" fill="#b8853a"/><ellipse cx="30" cy="26" rx="13" ry="15" fill="#b8853a"/><polygon points="20,14 16,4 24,12" fill="#b8853a"/><polygon points="40,14 44,4 36,12" fill="#b8853a"/><line x1="22" y1="20" x2="18" y2="32" stroke="#7a5520" stroke-width="2"/><line x1="28" y1="18" x2="26" y2="32" stroke="#7a5520" stroke-width="2"/><line x1="38" y1="20" x2="42" y2="32" stroke="#7a5520" stroke-width="2"/><ellipse cx="24" cy="24" rx="3" ry="4" fill="#2a1a0a"/><ellipse cx="36" cy="24" rx="3" ry="4" fill="#2a1a0a"/></svg>
+            <span>Tabby</span>
+          </div>
+          <div class="fur-option" data-fur="white" onclick="selectFur(this)">
+            <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="18" ry="14" fill="#ece8de"/><ellipse cx="30" cy="26" rx="13" ry="15" fill="#ece8de"/><polygon points="20,14 16,4 24,12" fill="#ece8de"/><polygon points="40,14 44,4 36,12" fill="#ece8de"/><ellipse cx="24" cy="24" rx="3" ry="4" fill="#5a8aaa"/><ellipse cx="36" cy="24" rx="3" ry="4" fill="#5a8aaa"/></svg>
+            <span>White</span>
+          </div>
+          <div class="fur-option" data-fur="tortoiseshell" onclick="selectFur(this)">
+            <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="18" ry="14" fill="#c47a30"/><ellipse cx="30" cy="26" rx="13" ry="15" fill="#c47a30"/><polygon points="20,14 16,4 24,12" fill="#c47a30"/><polygon points="40,14 44,4 36,12" fill="#c47a30"/><ellipse cx="22" cy="30" rx="7" ry="9" fill="#1a1a2a" opacity="0.5"/><ellipse cx="38" cy="22" rx="5" ry="7" fill="#1a1a2a" opacity="0.5"/><ellipse cx="24" cy="24" rx="3" ry="4" fill="#2a1a0a"/><ellipse cx="36" cy="24" rx="3" ry="4" fill="#2a1a0a"/></svg>
+            <span>Tortoiseshell</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Role</label>
+          <div class="role-options">
+            <div class="role-option" data-role="Leader" onclick="selectRole(this)">
+              <span class="role-icon">★</span>
+              <span class="role-name">Leader</span>
+              <span class="role-desc">Makes the final calls. Your word is law.</span>
+            </div>
+            <div class="role-option" data-role="Medicine Cat" onclick="selectRole(this)">
+              <span class="role-icon">✿</span>
+              <span class="role-name">Medicine Cat</span>
+              <span class="role-desc">Healer and dreamer. You speak with StarClan.</span>
+            </div>
+            <div class="role-option" data-role="Warrior" onclick="selectRole(this)">
+              <span class="role-icon">⚔</span>
+              <span class="role-name">Warrior</span>
+              <span class="role-desc">Strong and loyal. You protect the group.</span>
+            </div>
+            <div class="role-option" data-role="Apprentice" onclick="selectRole(this)">
+              <span class="role-icon">◈</span>
+              <span class="role-name">Apprentice</span>
+              <span class="role-desc">Young and eager. You must earn your place.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Your Clan</label>
+          <div class="clan-options">
+            <div class="clan-option" data-clan="ThunderClan" onclick="selectClan(this)">
+              <span class="clan-symbol thunder">⚡</span>
+              <span class="clan-name">ThunderClan</span>
+              <span class="clan-desc">Brave and noble forest cats</span>
+            </div>
+            <div class="clan-option" data-clan="ShadowClan" onclick="selectClan(this)">
+              <span class="clan-symbol shadow">🌑</span>
+              <span class="clan-name">ShadowClan</span>
+              <span class="clan-desc">Cunning and secretive marsh cats</span>
+            </div>
+            <div class="clan-option" data-clan="WindClan" onclick="selectClan(this)">
+              <span class="clan-symbol wind">〰</span>
+              <span class="clan-name">WindClan</span>
+              <span class="clan-desc">Swift and free moorland cats</span>
+            </div>
+            <div class="clan-option" data-clan="RiverClan" onclick="selectClan(this)">
+              <span class="clan-symbol river">〜</span>
+              <span class="clan-name">RiverClan</span>
+              <span class="clan-desc">Calm and clever riverside cats</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="create-error" class="error-msg hidden">Please fill in all choices before continuing!</div>
+      <button class="btn-main" onclick="submitCatCreator()">Choose Your Clanmates →</button>
+
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Journey -->
+  <div id="screen-journey" class="screen">
+
+    <!-- HUD: always visible during journey -->
+    <div class="hud">
+      <div class="hud-left">
+        <div class="hud-stage-label">Stage <span id="hud-stage-num">1</span> of 5</div>
+        <div id="hud-stage-name" class="hud-stage-name">The Forest Path</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-honor-label">Warrior Code Honor</div>
+        <div class="hud-honor-bar">
+          <div class="hud-honor-fill" id="hud-honor-fill"></div>
+        </div>
+        <div class="hud-honor-value" id="hud-honor-value">50</div>
+      </div>
+    </div>
+
+    <!-- Clanmate status row -->
+    <div id="clanmate-status-row" class="clanmate-status-row">
+      <!-- injected by JS -->
+    </div>
+
+    <!-- Story panel -->
+    <div class="story-panel">
+      <div id="event-text" class="event-text"></div>
+
+      <div id="choice-area" class="choice-area">
+        <!-- injected by JS -->
+      </div>
+
+      <div id="result-area" class="result-area hidden">
+        <div id="result-text" class="result-text"></div>
+        <div id="stat-changes" class="stat-changes"></div>
+        <button class="btn-main" onclick="advanceStage()">Continue →</button>
+      </div>
+
+      <!-- Travel event (passive — no choices) -->
+      <div id="travel-area" class="travel-area hidden">
+        <div class="travel-header">
+          <span class="travel-icon">🐾</span>
+          <span class="travel-label">On the Trail…</span>
+        </div>
+        <p class="travel-text"></p>
+        <div class="travel-stat-changes stat-changes"></div>
+        <button class="btn-main" onclick="advanceFromTravel()">Press On →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCREEN 3: Clanmate Selection -->
+  <div id="screen-clanmates" class="screen">
+    <h2 class="section-title">Choose Your Clanmates</h2>
+    <p class="screen-intro">Pick <strong>3</strong> cats to join you on the prophecy journey. Choose wisely — their strengths will matter.</p>
+
+    <div class="selected-count-bar">
+      <span id="selected-count">0</span> / 3 chosen
+    </div>
+
+    <div id="clanmate-roster" class="clanmate-roster">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div id="clanmate-error" class="error-msg hidden">You must choose exactly 3 clanmates!</div>
+    <button class="btn-main" onclick="submitClanmates()">Begin the Prophecy →</button>
+  </div>
+
+  <!-- SCREEN 5: Ending -->
+  <div id="screen-ending" class="screen">
+    <div id="ending-stars" class="ending-stars">
+      <svg width="300" height="80" viewBox="0 0 300 80">
+        <circle cx="30" cy="20" r="2.5" fill="#f5e6c8"/><circle cx="80" cy="10" r="1.8" fill="#f5e6c8"/>
+        <circle cx="140" cy="25" r="2" fill="#f5e6c8"/><circle cx="200" cy="8" r="2.5" fill="#f5e6c8"/>
+        <circle cx="260" cy="18" r="1.5" fill="#f5e6c8"/><circle cx="55" cy="40" r="1.8" fill="#f5e6c8"/>
+        <circle cx="170" cy="45" r="2" fill="#f5e6c8"/><circle cx="240" cy="38" r="1.5" fill="#f5e6c8"/>
+        <circle cx="110" cy="55" r="1.2" fill="#f5e6c8"/><circle cx="290" cy="50" r="2" fill="#f5e6c8"/>
+      </svg>
+    </div>
+    <div id="ending-title" class="ending-title"></div>
+    <div id="ending-text" class="ending-text"></div>
+    <div id="ending-stats" class="ending-stats"></div>
+    <button class="btn-main" onclick="restartGame()">Play Again</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

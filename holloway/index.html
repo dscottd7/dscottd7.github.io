@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Holloway House</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Title -->
+  <div id="screen-title" class="screen active">
+    <div class="title-candle">
+      <svg width="80" height="160" viewBox="0 0 80 160">
+        <!-- Flame -->
+        <ellipse cx="40" cy="28" rx="8" ry="14" fill="#ffcc44" opacity="0.9" class="flame-outer"/>
+        <ellipse cx="40" cy="32" rx="4" ry="8"  fill="#fff4aa" opacity="0.95" class="flame-inner"/>
+        <!-- Candle body -->
+        <rect x="28" y="42" width="24" height="80" rx="3" fill="#e8e0d0"/>
+        <rect x="28" y="42" width="24" height="8"  rx="2" fill="#d4c8b0"/>
+        <!-- Wax drips -->
+        <ellipse cx="32" cy="48" rx="4" ry="8" fill="#e8e0d0"/>
+        <ellipse cx="50" cy="54" rx="3" ry="6" fill="#e8e0d0"/>
+        <!-- Wick -->
+        <line x1="40" y1="42" x2="40" y2="34" stroke="#333" stroke-width="1.5"/>
+        <!-- Holder -->
+        <ellipse cx="40" cy="122" rx="18" ry="5" fill="#8a7a6a"/>
+        <rect x="24" y="118" width="32" height="6" rx="2" fill="#8a7a6a"/>
+      </svg>
+    </div>
+    <a class="back-link" href="../index.html">← Games 4 Ewes</a>
+    <h1 class="title-main">The Holloway House</h1>
+    <p class="title-tagline">"Eleanor left clues. Follow them."</p>
+    <p class="title-flavor">The front door is locked. The lights are failing.<br>Something is in here with you.</p>
+    <button class="btn-main" onclick="showScreen('screen-players')">Enter the House</button>
+  </div>
+
+  <!-- SCREEN 2: Player Setup -->
+  <div id="screen-players" class="screen">
+    <h2 class="section-title">Who's going in?</h2>
+    <p class="screen-intro">Choose how many players are brave enough to enter. Each player picks a name and a role. Each player has <strong>3 lives</strong> — if you lose them all, you're taken by the creature.</p>
+
+    <div class="player-count-row">
+      <button class="count-btn active" onclick="setPlayerCount(1, this)">1 Player</button>
+      <button class="count-btn" onclick="setPlayerCount(2, this)">2 Players</button>
+      <button class="count-btn" onclick="setPlayerCount(3, this)">3 Players</button>
+      <button class="count-btn" onclick="setPlayerCount(4, this)">4 Players</button>
+    </div>
+
+    <div id="player-forms" class="player-forms">
+      <!-- Injected by JS -->
+    </div>
+
+    <div id="player-error" class="error-msg hidden">Please fill in all player names!</div>
+    <button class="btn-main" onclick="submitPlayers()">Enter the House →</button>
+  </div>
+
+  <!-- SCREEN 3: Main Game -->
+  <div id="screen-game" class="screen">
+
+    <!-- HUD -->
+    <div class="hud">
+      <div id="hud-lives" class="hud-lives"></div>
+      <div class="hud-center">
+        <div class="hud-room-name" id="hud-room-name">The Front Hall</div>
+        <div class="hud-clues">🔍 <span id="hud-clue-count">0</span> / 8 clues</div>
+      </div>
+      <div class="hud-right">
+        <button class="hud-journal-btn" onclick="openJournal()" title="Open clue journal">📓</button>
+      </div>
+    </div>
+
+    <!-- Monster warning -->
+    <div id="monster-warning" class="monster-warning hidden">⚠ The shadow is near…</div>
+
+    <!-- Room illustration -->
+    <div id="room-illustration" class="room-illustration">
+      <div id="darkness-overlay" class="darkness-overlay"></div>
+    </div>
+
+    <!-- Room description -->
+    <div class="room-description-box">
+      <p id="room-description"></p>
+    </div>
+
+    <!-- Clickable items in room -->
+    <div id="room-items" class="room-items"></div>
+
+    <!-- Room exits -->
+    <div id="room-exits" class="room-exits"></div>
+
+  </div>
+
+  <!-- MODAL: Clue Viewer -->
+  <div id="modal-clue" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-clue-art" id="modal-clue-art"></div>
+      <div class="modal-clue-title" id="modal-clue-title"></div>
+      <div class="modal-clue-text" id="modal-clue-text"></div>
+      <button class="btn-main" onclick="collectClue()">Keep This Clue →</button>
+      <button class="btn-ghost" onclick="closeModal()">Leave It</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Clue Journal -->
+  <div id="modal-journal" class="modal hidden">
+    <div class="modal-box modal-journal-box">
+      <h2 class="modal-journal-title">📓 Eleanor's Story</h2>
+      <p class="modal-journal-intro">Clues you've found so far:</p>
+      <div id="journal-entries" class="journal-entries"></div>
+      <button class="btn-main" onclick="closeJournal()">Close Journal</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: Monster Catch -->
+  <div id="screen-caught" class="screen screen-caught">
+    <div class="caught-inner">
+      <div class="caught-shadow">👁</div>
+      <h2 id="caught-title" class="caught-title">It found you.</h2>
+      <p id="caught-msg" class="caught-msg"></p>
+      <button class="btn-main" onclick="resumeAfterCatch()">Keep Going</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: Game Over -->
+  <div id="screen-gameover" class="screen screen-gameover">
+    <div class="gameover-inner">
+      <div class="gameover-eye">👁</div>
+      <h1 class="gameover-title">The Holloway House Claims Another.</h1>
+      <p class="gameover-msg">The shadow creature took you all, one by one.<br>Eleanor's story remains untold.</p>
+      <button class="btn-main" onclick="restartGame()">Try Again</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: Escape Ending -->
+  <div id="screen-escape" class="screen screen-escape">
+    <div class="escape-inner">
+      <div class="escape-light">🕯️</div>
+      <h1 class="escape-title">You Escaped.</h1>
+      <p class="escape-subtitle">Eleanor's story is finally told.</p>
+      <div id="escape-epilogue" class="escape-epilogue"></div>
+      <button class="btn-main" onclick="restartGame()">Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

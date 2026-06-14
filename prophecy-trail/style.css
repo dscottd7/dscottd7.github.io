@@ -1,0 +1,660 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1e2b1f;
+  background-image:
+    radial-gradient(ellipse at top, #2d3f2e 0%, #1e2b1f 60%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 16px 60px;
+  font-family: 'Lora', Georgia, serif;
+  color: #e8dcc8;
+}
+
+/* ── Screens ── */
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  animation: fadeIn 0.6s ease;
+}
+.screen.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Title Screen ── */
+.title-art { margin-bottom: 8px; }
+
+.game-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #f5e6c8;
+  text-shadow: 0 0 30px rgba(245,230,200,0.4);
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.game-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #a8c4a0;
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.prophecy-box {
+  border: 1px solid rgba(245,230,200,0.2);
+  border-radius: 10px;
+  background: rgba(0,0,0,0.25);
+  padding: 18px 28px;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.prophecy-text {
+  font-style: italic;
+  color: #c8bea8;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ── Buttons ── */
+.btn-main {
+  background: #4a7a50;
+  color: #f0e8d8;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 40px;
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+.btn-main:hover {
+  background: #5a9060;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+.btn-main:active { transform: translateY(0); }
+
+/* ── Section Titles ── */
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  color: #f5e6c8;
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+}
+
+/* ── Creator Form ── */
+.creator-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #a8c4a0;
+  text-transform: uppercase;
+}
+
+input[type="text"] {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(245,230,200,0.25);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #f0e8d8;
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input[type="text"]:focus {
+  border-color: #7ec8a0;
+}
+input[type="text"]::placeholder {
+  color: rgba(240,232,216,0.35);
+  font-style: italic;
+}
+
+/* ── Fur Options ── */
+.fur-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fur-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.25);
+  border: 2px solid rgba(245,230,200,0.15);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s;
+  font-size: 0.8rem;
+  color: #c8bea8;
+}
+.fur-option:hover {
+  border-color: rgba(126,200,160,0.5);
+  background: rgba(0,0,0,0.35);
+  transform: translateY(-2px);
+}
+.fur-option.selected {
+  border-color: #7ec8a0;
+  background: rgba(74,122,80,0.2);
+  color: #f0e8d8;
+}
+
+/* ── Form Row ── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 580px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ── Role Options ── */
+.role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.role-option {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  gap: 0 10px;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border: 2px solid rgba(245,230,200,0.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.role-option:hover {
+  border-color: rgba(126,200,160,0.5);
+  background: rgba(0,0,0,0.35);
+}
+.role-option.selected {
+  border-color: #7ec8a0;
+  background: rgba(74,122,80,0.2);
+}
+
+.role-icon {
+  grid-row: 1 / 3;
+  font-size: 1.2rem;
+  text-align: center;
+}
+.role-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: #f0e8d8;
+}
+.role-desc {
+  font-size: 0.75rem;
+  color: #a0a890;
+  font-style: italic;
+}
+
+/* ── Clan Options ── */
+.clan-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clan-option {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: auto auto;
+  gap: 0 10px;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border: 2px solid rgba(245,230,200,0.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.clan-option:hover {
+  border-color: rgba(126,200,160,0.5);
+  background: rgba(0,0,0,0.35);
+}
+.clan-option.selected {
+  border-color: #7ec8a0;
+  background: rgba(74,122,80,0.2);
+}
+
+.clan-symbol {
+  grid-row: 1 / 3;
+  font-size: 1.1rem;
+  text-align: center;
+}
+.clan-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: #f0e8d8;
+}
+.clan-desc {
+  font-size: 0.75rem;
+  color: #a0a890;
+  font-style: italic;
+}
+
+/* ── Error ── */
+.error-msg {
+  color: #e08080;
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}
+.hidden { display: none !important; }
+
+/* ── Clanmate Selection Screen ── */
+.screen-intro {
+  color: #c8bea8;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.screen-intro strong {
+  color: #f0e8d8;
+  font-weight: 600;
+}
+
+.selected-count-bar {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: #a8c4a0;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+#selected-count {
+  color: #7ec8a0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.clanmate-roster {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+@media (max-width: 500px) {
+  .clanmate-roster { grid-template-columns: 1fr; }
+}
+
+.clanmate-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(0,0,0,0.28);
+  border: 2px solid rgba(245,230,200,0.15);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, opacity 0.2s;
+  position: relative;
+}
+.clanmate-card:hover {
+  border-color: rgba(126,200,160,0.5);
+  background: rgba(0,0,0,0.38);
+  transform: translateY(-2px);
+}
+.clanmate-card.selected {
+  border-color: #7ec8a0;
+  background: rgba(74,122,80,0.2);
+}
+.clanmate-card.dimmed {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+
+.clanmate-art {
+  flex-shrink: 0;
+}
+
+.clanmate-info {
+  flex: 1;
+  min-width: 0;
+}
+.clanmate-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: #f0e8d8;
+  margin-bottom: 3px;
+}
+.clanmate-role {
+  font-size: 0.78rem;
+  color: #7ec8a0;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.clanmate-personality {
+  font-size: 0.78rem;
+  color: #a0a890;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.clanmate-check {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #7ec8a0;
+  color: #1a2a1a;
+  font-size: 0.8rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.clanmate-card.selected .clanmate-check {
+  opacity: 1;
+}
+
+/* ── Journey HUD ── */
+#screen-journey {
+  gap: 14px;
+}
+
+.hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(245,230,200,0.12);
+  border-radius: 10px;
+  padding: 12px 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hud-left { display: flex; flex-direction: column; gap: 2px; }
+.hud-stage-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: #7ec8a0; text-transform: uppercase; }
+.hud-stage-name  { font-family: 'Cinzel', serif; font-size: 1rem; color: #f0e8d8; }
+
+.hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hud-honor-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.1em; color: #a8c4a0; text-transform: uppercase; white-space: nowrap; }
+.hud-honor-bar {
+  width: 130px;
+  height: 10px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.hud-honor-fill {
+  height: 100%;
+  background: #7ec8a0;
+  border-radius: 6px;
+  transition: width 0.5s ease, background 0.4s;
+  width: 50%;
+}
+.hud-honor-value { font-family: 'Cinzel', serif; font-size: 0.85rem; color: #f0e8d8; min-width: 24px; }
+
+/* ── Clanmate Status Row ── */
+.clanmate-status-row {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(245,230,200,0.1);
+  border-radius: 8px;
+  padding: 8px 12px;
+  flex: 1;
+  min-width: 160px;
+}
+.status-art { flex-shrink: 0; }
+.status-info { flex: 1; min-width: 0; }
+.status-name { font-family: 'Cinzel', serif; font-size: 0.78rem; color: #f0e8d8; margin-bottom: 5px; }
+.status-bars { display: flex; flex-direction: column; gap: 4px; }
+.bar-row { display: flex; align-items: center; gap: 5px; }
+.bar-label { font-size: 0.65rem; color: #a0a890; width: 38px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 6px; background: rgba(0,0,0,0.4); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+.hp-fill     { background: #7ec8a0; }
+.morale-fill { background: #c8a857; }
+
+/* ── Story Panel ── */
+.story-panel {
+  width: 100%;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(245,230,200,0.12);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stage-intro-text {
+  color: #7ec8a0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.event-text p {
+  color: #d8cfc0;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  margin-bottom: 10px;
+}
+.event-text p:last-child { margin-bottom: 0; }
+
+/* ── Choices ── */
+.choice-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(245,230,200,0.2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: #e8dcc8;
+  font-family: 'Lora', serif;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s;
+}
+.choice-btn:hover {
+  border-color: #7ec8a0;
+  background: rgba(74,122,80,0.15);
+  transform: translateX(4px);
+}
+
+.choice-role-tag {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #c8a857;
+  border: 1px solid #c8a857;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 8px;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+/* ── Result Area ── */
+.result-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.4s ease;
+}
+
+.result-text {
+  color: #d8cfc0;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  border-left: 3px solid rgba(126,200,160,0.4);
+  padding-left: 16px;
+}
+
+.stat-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #c8bea8;
+}
+.stat-tag.pos { border-color: #7ec8a0; color: #7ec8a0; }
+.stat-tag.neg { border-color: #c86060; color: #c86060; }
+
+/* ── Travel Event ── */
+.travel-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.5s ease;
+  border-top: 1px solid rgba(245,230,200,0.1);
+  padding-top: 20px;
+}
+
+.travel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.travel-icon { font-size: 1rem; }
+.travel-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #a8c4a0;
+  text-transform: uppercase;
+}
+
+.travel-text {
+  color: #c8bea8;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  font-style: italic;
+  border-left: 3px solid rgba(200,190,168,0.25);
+  padding-left: 16px;
+}
+
+/* ── Ending Screen ── */
+.ending-stars { margin-bottom: 4px; }
+
+.ending-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #f5e6c8;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(245,230,200,0.3);
+  margin-bottom: 20px;
+}
+
+.ending-text {
+  max-width: 560px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.ending-text p {
+  color: #d8cfc0;
+  font-size: 0.98rem;
+  line-height: 1.9;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.ending-stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.back-link {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  color: #fff;
+  font-family: 'Nunito', 'Lora', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.back-link:hover { opacity: 1; text-decoration: underline; }

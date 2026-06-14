@@ -1,0 +1,236 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f0f7e8;
+  color: #2a2a2a;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg, #3a7d44 0%, #2d5f36 100%);
+  padding: 40px 20px 0;
+  text-align: center;
+  position: relative;
+}
+
+.header-inner {
+  padding-bottom: 28px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.sheep-icon {
+  font-size: 3rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+header h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3.2rem;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+}
+
+.tagline {
+  font-size: 1.1rem;
+  color: #c8eaac;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Wavy grass edge */
+.header-grass {
+  height: 40px;
+  background: #f0f7e8;
+  clip-path: ellipse(55% 100% at 50% 100%);
+  margin-top: -1px;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+.intro {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #4a6a4a;
+  font-weight: 700;
+  margin-bottom: 32px;
+  letter-spacing: 0.3px;
+}
+
+/* ── GAMES GRID ── */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+/* ── GAME CARD ── */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.2);
+}
+
+.card-art {
+  width: 100%;
+  line-height: 0;
+}
+
+.card-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-info {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+
+.card-info h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.card-info h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  font-weight: 400;
+  opacity: 0.75;
+  margin-top: -4px;
+}
+
+.card-info p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.play-btn {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* ── WARRIOR CATS CARD ── */
+.warrior-card {
+  background: #1e2b1f;
+  color: #d4e8b0;
+}
+
+.warrior-badge {
+  background: rgba(80, 160, 80, 0.2);
+  color: #8dc86a;
+  border: 1px solid rgba(80,160,80,0.3);
+}
+
+.warrior-card h2 { color: #b8d88a; }
+.warrior-card h3 { color: #8aaa6a; }
+.warrior-card p  { color: #a8c880; }
+
+.warrior-btn {
+  color: #8dc86a;
+}
+
+.warrior-card:hover .warrior-btn {
+  text-decoration: underline;
+}
+
+/* ── HOLLOWAY CARD ── */
+.holloway-card {
+  background: #0d0d18;
+  color: #c8b8e0;
+}
+
+.holloway-badge {
+  background: rgba(100, 50, 160, 0.2);
+  color: #aa88dd;
+  border: 1px solid rgba(100,50,160,0.3);
+}
+
+.holloway-card h2 { color: #d0b8f0; }
+.holloway-card h3 { color: #8866aa; }
+.holloway-card p  { color: #a890c8; }
+
+.holloway-btn {
+  color: #cc99ff;
+}
+
+.holloway-card:hover .holloway-btn {
+  text-decoration: underline;
+}
+
+/* ── FOOTER ── */
+.sheep-row {
+  text-align: center;
+  font-size: 2rem;
+  margin-top: 52px;
+  letter-spacing: 12px;
+  animation: graze 6s ease-in-out infinite;
+}
+
+@keyframes graze {
+  0%, 100% { letter-spacing: 12px; }
+  50% { letter-spacing: 28px; }
+}
+
+.footer-text {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 1rem;
+  color: #6a8a5a;
+  font-weight: 700;
+}
